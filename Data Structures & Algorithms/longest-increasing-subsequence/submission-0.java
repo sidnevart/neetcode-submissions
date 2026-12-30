@@ -1,0 +1,24 @@
+class Solution {
+    public int lengthOfLIS(int[] nums) {
+        int[] memo = new int[nums.length];
+        int ans = 1;
+        for (int i = 0; i < nums.length; i++){
+            ans = Math.max(ans, dfs(i, nums, memo));
+        }
+        return ans;
+    }
+
+    public int dfs (int index, int[] nums, int [] memo){
+        if (memo[index] != 0){
+            return memo[index];
+        }
+        int maxLength = 1;
+        for (int j = index + 1; j < nums.length; j++){
+            if (nums[j] > nums[index]){
+                maxLength = Math.max(maxLength, 1 + dfs(j, nums, memo));
+            }
+        }
+        memo[index] = maxLength;
+        return maxLength;
+    }
+}
